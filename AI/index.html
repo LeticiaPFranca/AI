@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jornada AI</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+ </head>
+ <body class="h-full bg-gray-50 overflow-auto">
+  
+  <nav class="w-full bg-white/80 backdrop-blur-md border-b border-gray-200 sticky top-0 z-50 px-6 py-3 flex justify-between items-center gap-4">
+    <div class="text-[10px] font-bold text-purple-400 uppercase tracking-tighter hidden lg:block">
+        Jornada AI
+    </div>
+
+    <div class="relative flex-1 max-w-xs group">
+        <input type="text" id="search-input" placeholder="Buscar na jornada..." 
+               class="w-full pl-10 pr-4 py-2 rounded-full border-none text-sm text-white placeholder-white/80 focus:ring-2 focus:ring-purple-300 outline-none shadow-sm transition-all brand-gradient">
+        <div class="absolute left-3 top-2.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+        </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <div class="flex gap-1">
+            <button id="font-decrease" title="Diminuir fonte" class="brand-gradient w-9 h-9 flex items-center justify-center rounded-full text-white shadow-md hover:opacity-90 active:scale-90 transition-all font-bold text-sm">A-</button>
+            <button id="font-increase" title="Aumentar fonte" class="brand-gradient w-9 h-9 flex items-center justify-center rounded-full text-white shadow-md hover:opacity-90 active:scale-90 transition-all font-bold text-sm">A+</button>
+        </div>
+
+        <button id="contrast-toggle" class="brand-gradient flex items-center gap-2 px-4 py-2 h-9 rounded-full text-[10px] font-bold text-white shadow-md hover:opacity-90 active:scale-95 transition-all uppercase tracking-wider">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+            </svg>
+            <span class="hidden sm:inline">Contraste</span>
+        </button>
+    </div>
+  </nav>
+
+  <div class="app-wrapper w-full h-full min-h-screen" style="background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);">
+   <header class="text-center pt-8 pb-4">
+    <p class="text-sm font-medium tracking-widest text-gray-800 uppercase mb-2">Linha do Tempo</p>
+    <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-purple-500">História da AI</h1>
+   </header>
+
+   <div class="timeline-container max-w-4xl mx-auto px-4" id="timeline">
+    <svg class="absolute inset-0 w-full h-full" style="z-index: 1;" id="connections-svg">
+      <defs>
+        <lineargradient id="grad-orange" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#f97316;stop-opacity:0.8" /></lineargradient>
+        <lineargradient id="grad-purple" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:0.8" /></lineargradient>
+        <lineargradient id="grad-pink" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#ec4899;stop-opacity:0.8" /></lineargradient>
+        <lineargradient id="grad-blue" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0.8" /></lineargradient>
+        <lineargradient id="grad-teal" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#14b8a6;stop-opacity:0.8" /></lineargradient>
+        <lineargradient id="grad-amber" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.3" /><stop offset="100%" style="stop-color:#f59e0b;stop-opacity:0.8" /></lineargradient>
+      </defs> 
+      <g id="connection-lines"></g>
+    </svg>
+    <div class="pulse-ring"></div>
+    <div class="center-circle floating" id="center-circle">
+     <div class="text-center"><span id="center-year" class="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">AI</span></div>
+    </div>
+    <div id="nodes-container"></div>
+    <div class="detail-card" id="detail-card">
+     <div class="flex items-start gap-4">
+      <div id="detail-icon" class="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0"></div>
+      <div>
+       <h3 id="detail-title" class="text-lg font-bold text-gray-800 mb-1"></h3>
+       <p id="detail-month" class="text-sm font-medium text-purple-500 mb-2"></p>
+       <p id="detail-description" class="text-sm text-gray-600 leading-relaxed"></p>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <footer class="mt-12 pb-12 pt-10 border-t border-gray-200">
+    <div class="max-w-4xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+      
+      <div class="text-sm font-bold text-gray-700 uppercase tracking-tight">
+        © <span class="text-pink-500">2026</span> - <span class="text-pink-500">Jornada AI</span>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="text-[11px] font-bold text-white brand-gradient px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">Ana Helena</span>
+        <span class="text-[11px] font-bold text-white brand-gradient px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">Letícia França</span>
+        <span class="text-[11px] font-bold text-white brand-gradient px-4 py-1.5 rounded-full uppercase tracking-wider shadow-md">Jordana Moreira</span>
+      </div>
+
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" 
+         class="flex items-center gap-2 text-pink-500 hover:text-pink-600 transition-all transform hover:scale-105" title="Ver Repositório">
+        <span class="text-[10px] font-bold uppercase tracking-widest">GitHub</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+          <path d="M9 18c-4.51 2-5-2-7-2"></path>
+        </svg>
+      </a>
+      
+    </div>
+   </footer>
+  </div>
+  <script src="script.js"></script>
+ </body>
+</html>
